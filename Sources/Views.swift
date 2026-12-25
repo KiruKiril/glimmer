@@ -5,7 +5,8 @@ extension RGB { var view: Color { Color(red: r, green: g, blue: b) } }
 struct PanelView: View {
     @Bindable var model: Model
     @State var expanded: String?
-    @State private var showSettings = false
+    @State var showOthers = false
+    @State var showSettings = false
     @State private var listHeight = 200.0
     @State private var address = ""
 
@@ -22,6 +23,8 @@ struct PanelView: View {
         .padding(18)
         .frame(width: 320)
         .tint(.orange)
+        // Next time the panel opens with just the chosen rooms again.
+        .onDisappear { showOthers = false }
     }
 
     private var header: some View {
@@ -53,20 +56,42 @@ struct PanelView: View {
         } else {
             ScrollView {
                 VStack(spacing: 8) {
-                    ForEach(model.home.groups) { group in
-                        GroupCard(model: model, group: group, expanded: expanded == group.id) {
-                            withAnimation(.smooth(duration: 0.2)) { expanded = expanded == group.id ? nil : group.id }
-                        }
+                    ForEach(model.shownGroups, content: card)
+                    if !model.otherGroups.isEmpty {
+                        othersButton
+                        if showOthers { ForEach(model.otherGroups, content: card) }
                     }
                 }
                 .onGeometryChange(for: Double.self) { $0.size.height } action: { listHeight = $0 }
             }
             .scrollIndicators(.never)
             .scrollBounceBehavior(.basedOnSize)
-            .frame(height: min(listHeight, 480))
+            .frame(height: min(listHeight, showSettings ? 300 : 480))
             .disabled(!model.online)
             .opacity(model.online ? 1 : 0.5)
         }
+    }
+
+    private func card(_ group: LightGroup) -> some View {
+        GroupCard(model: model, group: group, expanded: expanded == group.id) {
+            withAnimation(.smooth(duration: 0.2)) { expanded = expanded == group.id ? nil : group.id }
+        }
+    }
+
+    private var othersButton: some View {
+        Button { withAnimation(.smooth(duration: 0.2)) { showOthers.toggle() } } label: {
+            HStack {
+                Text("Other rooms")
+                Text(model.otherGroups.count, format: .number).foregroundStyle(.tertiary).monospacedDigit()
+                Spacer()
+                Image(systemName: "chevron.right").font(.caption2.weight(.bold)).foregroundStyle(.tertiary)
+                    .rotationEffect(.degrees(showOthers ? 90 : 0))
+            }
+            .foregroundStyle(.secondary)
+            .padding(.horizontal, 12).padding(.vertical, 6)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
     }
 
     // MARK: Pairing
@@ -132,6 +157,7 @@ struct PanelView: View {
             .buttonStyle(.plain).foregroundStyle(.secondary)
 
             if showSettings {
+                if !model.home.groups.isEmpty { roomChoice }
                 HStack {
                     Text("Right-click switches")
                     Spacer()
@@ -152,6 +178,24 @@ struct PanelView: View {
                     Button("Forget Bridge") { model.forget() }.buttonStyle(.plain).foregroundStyle(.red)
                 }
             }
+        }
+    }
+
+    private var roomChoice: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Rooms in the panel").font(.subheadline.weight(.medium))
+            ScrollView {
+                VStack(spacing: 6) {
+                    ForEach(model.home.groups) { group in
+                        settingRow(group.name, Binding(get: { !model.hidden.contains(group.id) }, set: {
+                            if $0 { model.hidden.remove(group.id) } else { model.hidden.insert(group.id) }
+                        }))
+                    }
+                }
+            }
+            .scrollBounceBehavior(.basedOnSize)
+            .frame(height: min(Double(model.home.groups.count) * 24, 144))
+            Text("The rest is one click away under “Other rooms”.").font(.caption).foregroundStyle(.secondary)
         }
     }
 

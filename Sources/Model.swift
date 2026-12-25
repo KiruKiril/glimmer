@@ -9,6 +9,8 @@ final class Model {
     // Settings
     /// What right-click and the shortcut switch: "all" or the id of a room or zone.
     var quickTarget: String { didSet { store.set(quickTarget, forKey: "quickTarget") } }
+    /// Rooms and zones listed under "Other rooms" instead of directly in the panel.
+    var hidden: Set<String> { didSet { store.set(hidden.sorted(), forKey: "hidden") } }
     var shortcutOn: Bool { didSet { store.set(shortcutOn, forKey: "shortcut"); updateShortcut() } }
 
     // State
@@ -38,6 +40,7 @@ final class Model {
     init() {
         store.register(defaults: ["quickTarget": "all", "shortcut": true])
         quickTarget = store.string(forKey: "quickTarget") ?? "all"
+        hidden = Set(store.stringArray(forKey: "hidden") ?? [])
         shortcutOn = store.bool(forKey: "shortcut")
     }
 
@@ -59,6 +62,9 @@ final class Model {
         default: return "\(home.lightsOn) of \(home.lights.count) lights on"
         }
     }
+
+    var shownGroups: [LightGroup] { home.groups.filter { !hidden.contains($0.id) } }
+    var otherGroups: [LightGroup] { home.groups.filter { hidden.contains($0.id) } }
 
     var quickGroup: LightGroup? { home.groups.first { $0.id == quickTarget } }
 

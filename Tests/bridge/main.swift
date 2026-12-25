@@ -56,6 +56,11 @@ let host = "127.0.0.1:\(port)"
     _ = try? await session.data(for: push)
     check("changes from elsewhere show up", await wait(2) { model.home.groups.first { $0.id == "r3" }?.brightness == 7 })
 
+    model.hidden = ["r1", "z9"]
+    check("hidden rooms move to the others", model.shownGroups.map(\.id) == ["r2", "r3"] && model.otherGroups.map(\.id) == ["r1", "z9"])
+    check("choice is remembered", Model().hidden == ["r1", "z9"])
+    model.hidden = []
+
     model.quickTarget = "all"
     check("quick toggle turns all off", model.quickToggle() && model.home.lightsOn == 0)
     try? await Task.sleep(for: .milliseconds(300))
