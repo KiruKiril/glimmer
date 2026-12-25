@@ -1,0 +1,520 @@
+{
+ "errors": [],
+ "data": [
+  {
+   "id": "l1",
+   "type": "light",
+   "owner": {
+    "rid": "d1",
+    "rtype": "device"
+   },
+   "metadata": {
+    "name": "Ceiling",
+    "archetype": "sultan_bulb"
+   },
+   "on": {
+    "on": true
+   },
+   "dimming": {
+    "brightness": 72
+   },
+   "color_temperature": {
+    "mirek": 366
+   },
+   "color": {
+    "xy": {
+     "x": 0.45,
+     "y": 0.41
+    }
+   }
+  },
+  {
+   "id": "z1",
+   "type": "zigbee_connectivity",
+   "owner": {
+    "rid": "d1",
+    "rtype": "device"
+   },
+   "status": "connected"
+  },
+  {
+   "id": "l2",
+   "type": "light",
+   "owner": {
+    "rid": "d2",
+    "rtype": "device"
+   },
+   "metadata": {
+    "name": "Floor Lamp",
+    "archetype": "sultan_bulb"
+   },
+   "on": {
+    "on": true
+   },
+   "dimming": {
+    "brightness": 45
+   },
+   "color_temperature": {
+    "mirek": null
+   },
+   "color": {
+    "xy": {
+     "x": 0.55,
+     "y": 0.4
+    }
+   }
+  },
+  {
+   "id": "z2",
+   "type": "zigbee_connectivity",
+   "owner": {
+    "rid": "d2",
+    "rtype": "device"
+   },
+   "status": "connected"
+  },
+  {
+   "id": "l3",
+   "type": "light",
+   "owner": {
+    "rid": "d3",
+    "rtype": "device"
+   },
+   "metadata": {
+    "name": "Shelf",
+    "archetype": "sultan_bulb"
+   },
+   "on": {
+    "on": false
+   },
+   "dimming": {
+    "brightness": 30
+   },
+   "color_temperature": {
+    "mirek": 300
+   },
+   "color": {
+    "xy": {
+     "x": 0.45,
+     "y": 0.41
+    }
+   }
+  },
+  {
+   "id": "z3",
+   "type": "zigbee_connectivity",
+   "owner": {
+    "rid": "d3",
+    "rtype": "device"
+   },
+   "status": "connectivity_issue"
+  },
+  {
+   "id": "l4",
+   "type": "light",
+   "owner": {
+    "rid": "d4",
+    "rtype": "device"
+   },
+   "metadata": {
+    "name": "Bedside Left",
+    "archetype": "sultan_bulb"
+   },
+   "on": {
+    "on": true
+   },
+   "dimming": {
+    "brightness": 20
+   },
+   "color_temperature": {
+    "mirek": 454
+   }
+  },
+  {
+   "id": "z4",
+   "type": "zigbee_connectivity",
+   "owner": {
+    "rid": "d4",
+    "rtype": "device"
+   },
+   "status": "connected"
+  },
+  {
+   "id": "l5",
+   "type": "light",
+   "owner": {
+    "rid": "d5",
+    "rtype": "device"
+   },
+   "metadata": {
+    "name": "Bedside Right",
+    "archetype": "sultan_bulb"
+   },
+   "on": {
+    "on": false
+   },
+   "dimming": {
+    "brightness": 20
+   },
+   "color_temperature": {
+    "mirek": 454
+   }
+  },
+  {
+   "id": "z5",
+   "type": "zigbee_connectivity",
+   "owner": {
+    "rid": "d5",
+    "rtype": "device"
+   },
+   "status": "connected"
+  },
+  {
+   "id": "l6",
+   "type": "light",
+   "owner": {
+    "rid": "d6",
+    "rtype": "device"
+   },
+   "metadata": {
+    "name": "Kitchen Spot",
+    "archetype": "sultan_bulb"
+   },
+   "on": {
+    "on": false
+   },
+   "dimming": {
+    "brightness": 100
+   },
+   "color_temperature": {
+    "mirek": 233
+   }
+  },
+  {
+   "id": "z6",
+   "type": "zigbee_connectivity",
+   "owner": {
+    "rid": "d6",
+    "rtype": "device"
+   },
+   "status": "connected"
+  },
+  {
+   "id": "l7",
+   "type": "light",
+   "owner": {
+    "rid": "d7",
+    "rtype": "device"
+   },
+   "metadata": {
+    "name": "Coffee Machine",
+    "archetype": "sultan_bulb"
+   },
+   "on": {
+    "on": false
+   }
+  },
+  {
+   "id": "z7",
+   "type": "zigbee_connectivity",
+   "owner": {
+    "rid": "d7",
+    "rtype": "device"
+   },
+   "status": "connected"
+  },
+  {
+   "id": "r1",
+   "type": "room",
+   "metadata": {
+    "name": "Living Room",
+    "archetype": "living_room"
+   },
+   "children": [
+    {
+     "rid": "d1",
+     "rtype": "device"
+    },
+    {
+     "rid": "d2",
+     "rtype": "device"
+    },
+    {
+     "rid": "d3",
+     "rtype": "device"
+    }
+   ],
+   "services": [
+    {
+     "rid": "gr1",
+     "rtype": "grouped_light"
+    }
+   ]
+  },
+  {
+   "id": "gr1",
+   "type": "grouped_light",
+   "owner": {
+    "rid": "r1",
+    "rtype": "room"
+   },
+   "on": {
+    "on": true
+   },
+   "dimming": {
+    "brightness": 58
+   }
+  },
+  {
+   "id": "r2",
+   "type": "room",
+   "metadata": {
+    "name": "Bedroom",
+    "archetype": "bedroom"
+   },
+   "children": [
+    {
+     "rid": "d4",
+     "rtype": "device"
+    },
+    {
+     "rid": "d5",
+     "rtype": "device"
+    }
+   ],
+   "services": [
+    {
+     "rid": "gr2",
+     "rtype": "grouped_light"
+    }
+   ]
+  },
+  {
+   "id": "gr2",
+   "type": "grouped_light",
+   "owner": {
+    "rid": "r2",
+    "rtype": "room"
+   },
+   "on": {
+    "on": true
+   },
+   "dimming": {
+    "brightness": 20
+   }
+  },
+  {
+   "id": "r3",
+   "type": "room",
+   "metadata": {
+    "name": "Kitchen",
+    "archetype": "kitchen"
+   },
+   "children": [
+    {
+     "rid": "d6",
+     "rtype": "device"
+    },
+    {
+     "rid": "d7",
+     "rtype": "device"
+    }
+   ],
+   "services": [
+    {
+     "rid": "gr3",
+     "rtype": "grouped_light"
+    }
+   ]
+  },
+  {
+   "id": "gr3",
+   "type": "grouped_light",
+   "owner": {
+    "rid": "r3",
+    "rtype": "room"
+   },
+   "on": {
+    "on": false
+   },
+   "dimming": {
+    "brightness": 0
+   }
+  },
+  {
+   "id": "r4",
+   "type": "room",
+   "metadata": {
+    "name": "Empty Room",
+    "archetype": "other"
+   },
+   "children": [
+    {
+     "rid": "d99",
+     "rtype": "device"
+    }
+   ],
+   "services": [
+    {
+     "rid": "gr4",
+     "rtype": "grouped_light"
+    }
+   ]
+  },
+  {
+   "id": "gr4",
+   "type": "grouped_light",
+   "owner": {
+    "rid": "r4",
+    "rtype": "room"
+   },
+   "on": {
+    "on": false
+   },
+   "dimming": {
+    "brightness": 0
+   }
+  },
+  {
+   "id": "z9",
+   "type": "zone",
+   "metadata": {
+    "name": "Evening",
+    "archetype": "lounge"
+   },
+   "children": [
+    {
+     "rid": "l2",
+     "rtype": "light"
+    },
+    {
+     "rid": "l4",
+     "rtype": "light"
+    }
+   ],
+   "services": [
+    {
+     "rid": "gz9",
+     "rtype": "grouped_light"
+    }
+   ]
+  },
+  {
+   "id": "gz9",
+   "type": "grouped_light",
+   "owner": {
+    "rid": "z9",
+    "rtype": "zone"
+   },
+   "on": {
+    "on": true
+   },
+   "dimming": {
+    "brightness": 33
+   }
+  },
+  {
+   "id": "home",
+   "type": "bridge_home",
+   "services": [
+    {
+     "rid": "ghome",
+     "rtype": "grouped_light"
+    }
+   ]
+  },
+  {
+   "id": "ghome",
+   "type": "grouped_light",
+   "owner": {
+    "rid": "home",
+    "rtype": "bridge_home"
+   },
+   "on": {
+    "on": true
+   }
+  },
+  {
+   "id": "s1",
+   "type": "scene",
+   "group": {
+    "rid": "r1",
+    "rtype": "room"
+   },
+   "metadata": {
+    "name": "Relax"
+   },
+   "status": {
+    "active": "static"
+   }
+  },
+  {
+   "id": "s2",
+   "type": "scene",
+   "group": {
+    "rid": "r1",
+    "rtype": "room"
+   },
+   "metadata": {
+    "name": "Read"
+   },
+   "status": {
+    "active": "inactive"
+   }
+  },
+  {
+   "id": "s3",
+   "type": "scene",
+   "group": {
+    "rid": "r1",
+    "rtype": "room"
+   },
+   "metadata": {
+    "name": "Concentrate"
+   },
+   "status": {
+    "active": "inactive"
+   }
+  },
+  {
+   "id": "s4",
+   "type": "scene",
+   "group": {
+    "rid": "r1",
+    "rtype": "room"
+   },
+   "metadata": {
+    "name": "Nightlight"
+   },
+   "status": {
+    "active": "inactive"
+   }
+  },
+  {
+   "id": "s5",
+   "type": "scene",
+   "group": {
+    "rid": "r2",
+    "rtype": "room"
+   },
+   "metadata": {
+    "name": "Rest"
+   },
+   "status": {
+    "active": "inactive"
+   }
+  },
+  {
+   "id": "odd",
+   "type": "light",
+   "on": "surprise",
+   "dimming": 7,
+   "metadata": {
+    "name": 3
+   }
+  },
+  {
+   "no_id": true
+  }
+ ]
+}
