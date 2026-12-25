@@ -79,7 +79,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func updateIcon() {
-        let on = model.home.lightsOn > 0
+        let on = model.lightsOn > 0
         let image = NSImage(systemSymbolName: on ? "lightbulb.fill" : "lightbulb",
                             accessibilityDescription: on ? "Glimmer, lights on" : "Glimmer, lights off")
         image?.isTemplate = true

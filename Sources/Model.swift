@@ -7,10 +7,10 @@ final class Model {
     enum Phase: Equatable { case searching, choose, waitingForButton(secondsLeft: Int), paired }
 
     // Settings
-    /// What right-click and the shortcut switch: "all" or the id of a room or zone.
+    /// What right-click and the shortcut switch: "all" for the rooms in the panel, or the id of one room or zone.
     var quickTarget: String { didSet { store.set(quickTarget, forKey: "quickTarget") } }
     /// Rooms and zones listed under "Other rooms" instead of directly in the panel.
-    var hidden: Set<String> { didSet { store.set(hidden.sorted(), forKey: "hidden") } }
+    var hidden: Set<String> { didSet { store.set(hidden.sorted(), forKey: "hidden"); onChange() } }
     var shortcutOn: Bool { didSet { store.set(shortcutOn, forKey: "shortcut"); updateShortcut() } }
 
     // State
@@ -56,15 +56,23 @@ final class Model {
     var status: String {
         guard phase == .paired else { return "Not connected" }
         guard online else { return "Connecting…" }
-        switch home.lightsOn {
-        case 0: return "All lights off"
-        case home.lights.count: return "All lights on"
-        default: return "\(home.lightsOn) of \(home.lights.count) lights on"
+        switch lightsOn {
+        case 0: return hidden.isEmpty ? "All lights off" : "Lights off"
+        case lights.count: return hidden.isEmpty ? "All lights on" : "Lights on"
+        default: return "\(lightsOn) of \(lights.count) lights on"
         }
     }
 
     var shownGroups: [LightGroup] { home.groups.filter { !hidden.contains($0.id) } }
     var otherGroups: [LightGroup] { home.groups.filter { hidden.contains($0.id) } }
+
+    /// What the big switch controls: the lights of the rooms in the panel, or simply all of them.
+    var lights: [Light] {
+        guard !hidden.isEmpty else { return home.lights }
+        var seen = Set<String>()
+        return shownGroups.flatMap(\.lights).filter { seen.insert($0.id).inserted }
+    }
+    var lightsOn: Int { lights.count { $0.isOn && $0.reachable } }
 
     var quickGroup: LightGroup? { home.groups.first { $0.id == quickTarget } }
 
@@ -194,6 +202,15 @@ final class Model {
     func set(_ change: Change, group: LightGroup) { set(change, id: group.control, type: "grouped_light", pause: 0.35) }
 
     func setAll(on: Bool) {
+        guard hidden.isEmpty else {
+            // Rooms come first, so zones that add no further lights need no command.
+            var done = Set<String>()
+            for group in shownGroups where !group.lights.allSatisfy({ done.contains($0.id) }) {
+                done.formUnion(group.lights.map(\.id))
+                set(Change(on: on), group: group)
+            }
+            return
+        }
         if let id = home.control { return set(Change(on: on), id: id, type: "grouped_light", pause: 0.35) }
         for light in home.lights { set(Change(on: on), light: light.id) }
     }
@@ -201,7 +218,12 @@ final class Model {
     /// For right-click and the shortcut. Returns false if there is nothing to switch yet.
     @discardableResult func quickToggle() -> Bool {
         guard online else { return false }
-        if let group = quickGroup { set(Change(on: !group.isOn), group: group) } else { setAll(on: home.lightsOn == 0) }
+        if let group = quickGroup {
+            set(Change(on: !group.isOn), group: group)
+        } else {
+            guard !lights.isEmpty else { return false }
+            setAll(on: lightsOn == 0)
+        }
         return true
     }
 

@@ -29,9 +29,9 @@ struct PanelView: View {
 
     private var header: some View {
         HStack(spacing: 12) {
-            Image(systemName: model.home.lightsOn > 0 ? "lightbulb.fill" : "lightbulb")
+            Image(systemName: model.lightsOn > 0 ? "lightbulb.fill" : "lightbulb")
                 .font(.title2)
-                .foregroundStyle(model.home.lightsOn > 0 ? AnyShapeStyle(.orange.gradient) : AnyShapeStyle(.secondary))
+                .foregroundStyle(model.lightsOn > 0 ? AnyShapeStyle(.orange.gradient) : AnyShapeStyle(.secondary))
                 .contentTransition(.symbolEffect(.replace))
                 .frame(width: 32)
                 .accessibilityHidden(true)
@@ -41,8 +41,8 @@ struct PanelView: View {
             }
             Spacer()
             if model.phase == .paired {
-                Toggle("All lights", isOn: Binding(get: { model.home.lightsOn > 0 }, set: { model.setAll(on: $0) }))
-                    .toggleStyle(.switch).labelsHidden().controlSize(.large).disabled(!model.online)
+                Toggle(model.hidden.isEmpty ? "All lights" : "Rooms in the panel", isOn: Binding(get: { model.lightsOn > 0 }, set: { model.setAll(on: $0) }))
+                    .toggleStyle(.switch).labelsHidden().controlSize(.large).disabled(!model.online || model.lights.isEmpty)
             }
         }
     }
@@ -159,11 +159,11 @@ struct PanelView: View {
             if showSettings {
                 if !model.home.groups.isEmpty { roomChoice }
                 HStack {
-                    Text("Right-click switches")
+                    Text("Right-click")
                     Spacer()
                     Picker("Right-click switches", selection: Binding(
                         get: { model.quickGroup?.id ?? "all" }, set: { model.quickTarget = $0 })) {
-                        Text("All lights").tag("all")
+                        Text(model.hidden.isEmpty ? "All lights" : "Rooms in the panel").tag("all")
                         ForEach(model.home.groups) { Text($0.name).tag($0.id) }
                     }
                     .labelsHidden().fixedSize()
@@ -195,7 +195,7 @@ struct PanelView: View {
             }
             .scrollBounceBehavior(.basedOnSize)
             .frame(height: min(Double(model.home.groups.count) * 24, 144))
-            Text("The rest is one click away under “Other rooms”.").font(.caption).foregroundStyle(.secondary)
+            Text("The big switch only controls these. The rest is under “Other rooms”.").fixedSize(horizontal: false, vertical: true).font(.caption).foregroundStyle(.secondary)
         }
     }
 

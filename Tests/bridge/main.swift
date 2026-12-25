@@ -59,6 +59,21 @@ let host = "127.0.0.1:\(port)"
     model.hidden = ["r1", "z9"]
     check("hidden rooms move to the others", model.shownGroups.map(\.id) == ["r2", "r3"] && model.otherGroups.map(\.id) == ["r1", "z9"])
     check("choice is remembered", Model().hidden == ["r1", "z9"])
+    check("counts only the rooms in the panel", model.lights.count == 4 && model.lightsOn == 2)
+    let before = model.home.groups.first { $0.id == "r1" }!.lights.filter(\.isOn).count
+    model.quickTarget = "all"
+    check("switch turns the panel's rooms off", model.quickToggle() && model.lightsOn == 0)
+    check("hidden rooms stay on", before > 0 && model.home.groups.first { $0.id == "r1" }!.lights.filter(\.isOn).count == before)
+    try? await Task.sleep(for: .milliseconds(600))
+    let room = await puts("gr2").count, hiddenRoom = await puts("gr1").count, everything = await puts("ghome").count
+    check("only those rooms get a command", room == 1 && hiddenRoom == 0 && everything == 0)
+    model.hidden = ["r2", "r3"]
+    model.setAll(on: true)
+    try? await Task.sleep(for: .milliseconds(600))
+    let one = await puts("gr1").count, zone = await puts("gz9").count
+    check("zone with lights of a hidden room is switched too", one == 1 && zone == 1)
+    model.hidden = Set(model.home.groups.map(\.id))
+    check("nothing chosen, nothing switched", !model.quickToggle())
     model.hidden = []
 
     model.quickTarget = "all"

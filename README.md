@@ -15,10 +15,10 @@ A small menu bar app for Mac that switches your Philips Hue lights. The sibling 
 
 ## How to use it
 
-- **Right-click** the bulb in the menu bar, or press **⌃⌥L** in any app, to switch all lights. In the settings you can pick a single room instead.
+- **Right-click** the bulb in the menu bar, or press **⌃⌥L** in any app, to switch the lights of the rooms in the panel. In the settings you can pick a single room instead.
 - **Click** the bulb to open the panel with a switch and a brightness slider for every room and zone.
 - **Click a room's name** for its scenes, colors and individual lights.
-- **Settings → Rooms in the panel** picks the rooms you see right away. The others stay reachable under "Other rooms".
+- **Settings → Rooms in the panel** picks the rooms you see right away and that the big switch controls. The others stay reachable under "Other rooms".
 - Changes made elsewhere, such as in the Hue app or with a wall switch, show up right away.
 - Icon hidden behind the notch? Open Glimmer again and the panel appears.
 
